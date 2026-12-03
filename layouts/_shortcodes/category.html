@@ -1,0 +1,6 @@
+<section class="project-category" style="--desc-width: {{ .Get "descwidth" | default "0.7" | float }}">
+  {{ partial "entry-head.html" . }}
+  <div class="category-body">
+    {{ .Inner }}
+  </div>
+</section>

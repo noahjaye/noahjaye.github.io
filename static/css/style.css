@@ -1,11 +1,12 @@
 :root {
     --navbar-space: 100px;
 }
+
 @font-face {
-  font-family: 'Orbitron';
-  src: url('/fonts/Orbitron-VariableFont_wght.ttf') format('truetype-variations');
-  font-weight: 400 900;
-  font-style: normal;
+    font-family: 'Orbitron';
+    src: url('/fonts/Orbitron-VariableFont_wght.ttf') format('truetype-variations');
+    font-weight: 400 900;
+    font-style: normal;
 }
 
 @font-face {
@@ -19,25 +20,30 @@
 * {
     overscroll-behavior: none;
 }
+
 p, li {
     font-family: Space Mono, monospace;
 }
+
 a {
     color: #555;
     text-decoration-color: #ac1c1c;
     text-decoration-thickness: 1.5px;
 }
+
 .footer {
-  position: fixed;
-  left: 0;
-  bottom: 0;
-  width: 100%;
-  text-align: center;
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    text-align: center;
 }
+
 @keyframes weight-intro {
     from { font-weight: 300; }
     to   { font-weight: 700; }
 }
+
 .title {
     text-align: center;
     font-family: 'Orbitron';
@@ -49,8 +55,6 @@ a {
     margin-right: auto;
     margin-top: calc(-1 * var(--navbar-space) + 15px);
     margin-bottom: 64px;
-    /* put this back in eventually?*/
-    /* animation: weight-intro 1s ease-out forwards;  */
 }
 
 .back-tab {
@@ -67,7 +71,7 @@ a {
     display: flex;
     align-items: center;
     justify-content: center;
-    text-decoration: none;   /* ← this was missing */
+    text-decoration: none;
 }
 
 .back-tab:hover {
@@ -90,7 +94,7 @@ body {
 }
 
 .page-wrap {
-    box-sizing: border-box;      /* you need this — see note below */
+    box-sizing: border-box;
     max-width: 700px;
     margin: 0 auto;
     padding: var(--navbar-space) 30px 100px 30px;
@@ -98,38 +102,78 @@ body {
     min-height: 100vh;
 }
 
-
-
-
-
 code {
     font-family: "Comic Mono", monospace;
 }
+
+/* ---------- Shared entry markup (projects + categories) ---------- */
+
+.project-entry,
+.project-category {
+    --desc-width: 0.7;   /* fraction of the entry's width the desc may use */
+}
+
+.entry-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+
+.entry-link {
+    font-size: 0.7em;
+    color: #888;
+    white-space: nowrap;
+    margin-left: auto;
+}
+
+.entry-icon {
+    text-decoration: none;
+    font-size: 1.1em;
+    line-height: 1;
+}
+
+.entry-icon:hover {
+    color: #ac1c1c;
+}
+
+.entry-icon .icon {
+    display: block;
+}
+
+.entry-desc {
+    font-family: Space Mono, monospace;
+    max-width: calc(var(--desc-width) * 100%);
+    text-wrap: pretty;
+}
+
+/* ---------- Projects ---------- */
+
 .project-entry {
-  margin-bottom: 1.2em;
+    margin-bottom: 1.2em;
 }
 
-.project-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  font-size: 1.25em;
+.project-entry .entry-header {
+    font-size: 1.25em;
 }
 
+/* ---------- Categories ---------- */
 
-
-.project-header {
-  display: flex;
-  align-items: baseline;
-  font-size: 1.25em;
+.project-category {
+    margin-bottom: 2em;
 }
 
-/* .project-name a {
-} */
+.project-category > .entry-header {
+    font-family: 'Orbitron';
+    font-size: 1.5em;
+    font-weight: 500;
+    margin-bottom: 0.3em;
+}
 
-.project-date {
-  font-size: 0.7em;
-  color: #888;
-  white-space: nowrap;
-  margin-left: auto;   /* pushes date to the right edge of .project-header */
+.project-category > .entry-desc {
+    margin-bottom: 0.8em;
+}
+
+.category-body {
+    padding-left: 1em;
+    border-left: 2px solid #ac1c1c;
 }

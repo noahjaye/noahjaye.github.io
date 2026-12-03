@@ -1,0 +1,30 @@
+<div class="entry-header">
+  <span class="entry-name">
+    {{ with .Get "link" }}<a href="{{ . }}">{{ $.Get "name" }}</a>{{ else }}{{ $.Get "name" }}{{ end }}
+  </span>
+  {{ with .Get "outlink" }}
+    {{ $label := $.Get "outlinkname" | default "" }}
+    {{ $url := lower . }}
+    {{ $lbl := lower $label }}
+    {{ $names := dict "github" "GitHub" "scratch" "Scratch" }}
+
+    {{ $icon := "" }}
+    {{ if or (strings.Contains $url "github") (eq $lbl "github") }}
+      {{ $icon = "github" }}
+    {{ else if or (strings.Contains $url "scratch.mit.edu") (eq $lbl "scratch") }}
+      {{ $icon = "scratch" }}
+    {{ end }}
+
+    {{ if $icon }}
+      {{ $name := $label | default (index $names $icon) }}
+      <a href="{{ . }}" class="entry-link entry-icon" aria-label="{{ $name }}" title="{{ $name }}">
+        {{- partial (printf "icons/%s.html" $icon) . -}}
+      </a>
+    {{ else }}
+      <a href="{{ . }}" class="entry-link">{{ $label }}</a>
+    {{ end }}
+  {{ end }}
+</div>
+{{ with .Get "desc" }}
+  <div class="entry-desc">{{ . }}</div>
+{{ end }}

@@ -3,8 +3,6 @@
 {{- $width := .Get "width" | default "100%" -}}
 {{- $caption := .Get "caption" -}}
 
-{{- if findRE `^\d+$` $width }}{{ $width = printf "%spx" $width }}{{ end -}}
-
 {{- $url := $src | relURL -}}
 {{- with $.Page.Resources.GetMatch $src }}{{ $url = .RelPermalink }}{{ end -}}
 
