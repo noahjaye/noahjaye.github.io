@@ -23,3 +23,5 @@ First, I set the user button to change the text on screen. The text changed in s
 
 LV_USE_FONT_PLACEHOLDER is not it, since it just writes boxes with a 1px outline. The hatching likely comes from montserrat, which is how it 
 
+Im doing well, thank you! I'm heading up software/firmware for formula electric, which has been a great time. I'll give him your linkedin profile.
+
